@@ -1,0 +1,21 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Patient ID
+    <input formControlName="patientId" />
+  </label>
+
+  <label>Visit type
+    <select formControlName="visitType">
+      <option *ngFor="let t of visitTypes" [value]="t">{{ t }}</option>
+    </select>
+  </label>
+
+  <label>Insurance plan
+    <select formControlName="planCode">
+      <option value="">None</option>
+      <option *ngFor="let p of plans" [value]="p">{{ p }}</option>
+    </select>
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Save visit</button>
+  <p *ngIf="saved">Visit saved.</p>
+</form>
